@@ -52,3 +52,35 @@ print(bool(is_open))        # 0
 
 python_label = "Python"
 print(list(python_label))   # ['P', 'y', 't', 'h', 'o', 'n']
+
+
+# округление и вывод чисел с десятичной точкой (пример: 2 знака после точки)
+from decimal import Decimal, ROUND_DOWN
+
+
+float_dot_number = 2.369
+
+# <<------------- Варианты с округлением ------------->
+print('{:.2f}'.format(float_dot_number))        # 2.37
+print(round(float_dot_number, 2))               # 2.37
+print(f"{float_dot_number:.2f}")                # 2.37
+
+# <<------------- Варианты без округления ------------->
+# математический вариант
+print(f"{int(float_dot_number * 100) / 100}")   # 2.36
+
+# вариант со строками
+str_float = str(float_dot_number)
+cut_float = ""
+dot = str_float.find(".")
+
+if dot != -1:
+    cut_float = str_float[:dot + 3]             # точка + 2 цифры
+else:
+    cut_float = str_float
+
+print(f"{cut_float}")                           # 2.36
+
+# при помощи класса Decimal
+by_decimal = Decimal(float_dot_number).quantize(Decimal('0.00'), rounding=ROUND_DOWN)
+print(by_decimal)                               # 2.36
